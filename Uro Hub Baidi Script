@@ -1,0 +1,144 @@
+local key = "localKey = Uro.Hup localgetkey = ServerDiscord.UROHUB" 
+local DiscordLink = "https://discord.gg/s4puPGEh3" 
+
+local function MakeDraggable(Frame)
+    local Dragging = false
+    local DragInput
+    local DragStart
+
+    Frame.InputBegan:Connect(function(Input)
+        if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
+            Dragging = true
+            DragStart = Input.Position
+            DragInput = Input
+            Frame:CaptureFocus()
+        end
+    end)
+
+    Frame.InputChanged:Connect(function(Input)
+        if Input == DragInput and Dragging then
+            local Delta = Input.Position - DragStart
+            Frame.Position = UDim2.new(Frame.Position.X.Scale, Frame.Position.X.Offset + Delta.X, Frame.Position.Y.Scale, Frame.Position.Y.Offset + Delta.Y)
+            DragStart = Input.Position
+        end
+    end)
+
+    Frame.InputEnded:Connect(function(Input)
+        if Input == DragInput then
+            Dragging = false
+            DragInput = nil
+        end
+    end)
+end
+
+local function InitScript(KeyInput)
+    if KeyInput == key then 
+        local A=game.Players.LocalPlayer local B=game:GetService("Workspace") local C=game:GetService("RunService") local D=Instance.new("ScreenGui",A:WaitForChild("PlayerGui")) D.Name="UroHubV25" D.ResetOnSpawn=false local E=Instance.new("Frame",D) E.Size=UDim2.new(0,350,0,220) E.Position=UDim2.new(0.25,0,0.3,0) E.BackgroundColor3=Color3.fromRGB(30,30,30) E.Active=true E.Draggable=true Instance.new("UICorner",E) 
+        
+        MakeDraggable(E) 
+        
+        local F=Instance.new("TextLabel",E) F.Size=UDim2.new(1,0,0,40) F.BackgroundTransparency=1 F.Font=Enum.Font.SourceSansBold F.Text="🌀 Uro Hub v25" F.TextColor3=Color3.new(1,1,1) F.TextSize=22 local G=Instance.new("TextButton",E) G.Size=UDim2.new(0,30,0,30) G.Position=UDim2.new(1,-40,0,5) G.Text="-" G.Font=Enum.Font.SourceSansBold G.TextSize=22 G.BackgroundColor3=Color3.fromRGB(80,80,80) G.TextColor3=Color3.new(1,1,1) Instance.new("UICorner",G) 
+        
+        local H={"Wallhack","Fullbright","ESP Baldi"} 
+        local I={} local J=0.25 local K=0.22 
+        
+        for L,M in ipairs(H) do local N=Instance.new("TextButton",E) N.Size=UDim2.new(0.8,0,0.2,0) N.Position=UDim2.new(0.1,0,J+(L-1)*K,0) N.BackgroundColor3=Color3.fromRGB(60+(L-1)*20,60,60) N.Text=M N.TextColor3=Color3.new(1,1,1) Instance.new("UICorner",N) I[M]=N end 
+        
+        local O=I["Wallhack"]
+        local P=I["Fullbright"]
+        local Q=I["ESP Baldi"] 
+        
+        local R=true G.MouseButton1Click:Connect(function() R=not R for _,S in pairs(I) do S.Visible=R end F.Visible=R E.Size=R and UDim2.new(0,350,0,220) or UDim2.new(0,60,0,40) G.Text=R and "-" or "+" end) local T={"floor","ground","tile","baseplate"} local U={} local V=false local function W(S) for _,X in ipairs(T) do if S.Name:lower():find(X) then return true end end return false end 
+        
+        local function Y(Z) 
+            for _,S in ipairs(B:GetDescendants()) do 
+                if (S:IsA("BasePart") or S:IsA("MeshPart") or S:IsA("UnionOperation")) and not W(S) then 
+                    if Z then
+                        if U[S]==nil then U[S]=S.LocalTransparencyModifier end
+                        S.LocalTransparencyModifier=0.95
+                    else 
+                        S.LocalTransparencyModifier=0.0
+                    end
+                elseif (S:IsA("Decal") or S:IsA("Texture")) and not W(S) then 
+                    S.Transparency=Z and 0.95 or 0 
+                end 
+            end 
+            if not Z then U={} end 
+        end
+        
+        O.MouseButton1Click:Connect(function() V=not V Y(V) O.Text=V and "Disable WH" or "Wallhack" end) 
+        
+        local a=false local b=game.Lighting 
+        P.MouseButton1Click:Connect(function() a=not a b.Ambient=a and Color3.new(1,1,1) or Color3.fromRGB(100,100,100) b.GlobalShadows=not a P.Text=a and "Disable Light" or "Fullbright" end) 
+        
+        local c=false local d={} local function e(f) if d[f] then return end local g=Instance.new("BillboardGui") g.Name="BALDI_ESP" g.Adornee=f g.Size=UDim2.new(5,0,2,0) g.AlwaysOnTop=true local h=Instance.new("TextLabel",g) h.Size=UDim2.new(1,0,1,0) h.BackgroundTransparency=1 h.TextColor3=Color3.new(1,0,0) h.Font=Enum.Font.GothamBold h.TextScaled=false h.TextSize=30 h.Text="BALDI" g.Parent=f d[f]=h end local function i() for f,_ in pairs(d) do if f:FindFirstChild("BALDI_ESP") then f.BALDI_ESP:Destroy() end end d={} end Q.MouseButton1Click:Connect(function() c=not c Q.Text=c and "Disable ESP" or "ESP Baldi" if c then for _,j in ipairs(B:GetDescendants()) do if j:IsA("Model") and j.Name=="Baldi" and j:FindFirstChild("Head") then e(j.Head) end end else i() end end) C.RenderStepped:Connect(function() if c then local k=A.Character and A.Character:FindFirstChild("HumanoidRootPart") if not k then return end for f,h in pairs(d) do if f and f.Parent then local l=(f.Position-k.Position).Magnitude h.Text="BALDI ("..math.floor(l).." studs)" h.TextSize=math.clamp(50/(l/10+1),10,50) end end end end)
+    end
+end
+
+local Screen = Instance.new("ScreenGui", game.Players.LocalPlayer:WaitForChild("PlayerGui"))
+Screen.Name = "KeyCheckUI"
+Screen.ResetOnSpawn = false
+
+local MainFrame = Instance.new("Frame", Screen)
+MainFrame.Size = UDim2.new(0, 300, 0, 180) 
+MainFrame.Position = UDim2.new(0.5, -150, 0.5, -90)
+MainFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+Instance.new("UICorner", MainFrame)
+
+MakeDraggable(MainFrame)
+
+local Title = Instance.new("TextLabel", MainFrame)
+Title.Size = UDim2.new(1, 0, 0.25, 0)
+Title.Text = "🔑 URO HUB KEY 🔑"
+Title.Font = Enum.Font.SourceSansBold
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.TextSize = 20
+Title.BackgroundTransparency = 1
+
+local LinkBtn = Instance.new("TextButton", MainFrame)
+LinkBtn.Size = UDim2.new(0.8, 0, 0.2, 0)
+LinkBtn.Position = UDim2.new(0.1, 0, 0.3, 0)
+LinkBtn.Text = "Copy Discord Link"
+LinkBtn.BackgroundColor3 = Color3.fromRGB(88, 101, 242)
+LinkBtn.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", LinkBtn)
+LinkBtn.MouseButton1Click:Connect(function()
+    setclipboard(DiscordLink) 
+end)
+
+local Notice = Instance.new("TextLabel", MainFrame)
+Notice.Size = UDim2.new(0.8, 0, 0.15, 0)
+Notice.Position = UDim2.new(0.1, 0, 0.5, 0)
+Notice.Text = "Paste the link in a browser, then get the key from #get-key."
+Notice.Font = Enum.Font.SourceSans
+Notice.TextColor3 = Color3.fromRGB(200, 200, 200)
+Notice.TextSize = 14
+Notice.BackgroundTransparency = 1
+
+local KeyBox = Instance.new("TextBox", MainFrame)
+KeyBox.Size = UDim2.new(0.8, 0, 0.15, 0)
+KeyBox.Position = UDim2.new(0.1, 0, 0.65, 0)
+KeyBox.PlaceholderText = "Place the key here"
+KeyBox.Text = ""
+KeyBox.Font = Enum.Font.SourceSans
+KeyBox.TextColor3 = Color3.new(1, 1, 1)
+KeyBox.TextSize = 16
+KeyBox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+
+local SubmitBtn = Instance.new("TextButton", MainFrame)
+SubmitBtn.Size = UDim2.new(0.8, 0, 0.15, 0)
+SubmitBtn.Position = UDim2.new(0.1, 0, 0.82, 0)
+SubmitBtn.Text = "Confirm key"
+SubmitBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+SubmitBtn.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", SubmitBtn)
+SubmitBtn.MouseButton1Click:Connect(function()
+    local InputKey = KeyBox.Text
+    if InputKey == key then 
+        InitScript(InputKey) 
+        Screen:Destroy() 
+    else
+        KeyBox.Text = ""
+        KeyBox.PlaceholderText = "❌ Invalid key ❌"
+    end
+end)
